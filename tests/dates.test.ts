@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, isISODate, toMinutes, todayIST } from "../src/lib/dates";
+import { addDays, daysBetween, isISODate, prettyDate, toMinutes, todayIST } from "../src/lib/dates";
 
 describe("dates", () => {
   it("validates real calendar dates only", () => {
@@ -19,5 +19,11 @@ describe("dates", () => {
     expect(toMinutes("09:30")).toBe(570);
     expect(toMinutes("24:00")).toBeNaN();
     expect(toMinutes("9am")).toBeNaN();
+  });
+});
+describe("prettyDate", () => {
+  it("computes the correct weekday", () => {
+    expect(prettyDate("2027-07-10")).toMatch(/Sat/);
+    expect(prettyDate("2027-10-29")).toMatch(/Fri/);
   });
 });

@@ -3,6 +3,7 @@
 import { useMemo, useRef, useState } from "react";
 import { CITIES } from "../lib/data/cities";
 import { formatINR } from "../lib/money";
+import { prettyDate } from "../lib/dates";
 import { EVENT_LABELS, EVENT_TYPES, type EventInput } from "../lib/schema";
 import { runRules, scoreIssues, type Issue, type Plan } from "../lib/rules";
 import { SAMPLES } from "../lib/samples";
@@ -168,7 +169,7 @@ export default function Planner() {
 
       {g && r && plan && (
         <section className="card" aria-labelledby="res-h">
-          <h2 id="res-h" tabIndex={-1} ref={resultsRef}>{title} · {planned.date}</h2>
+          <h2 id="res-h" tabIndex={-1} ref={resultsRef}>{title} · {prettyDate(planned.date)}</h2>
           {JSON.stringify(planned) !== JSON.stringify(input) && <p className="warnbox" role="status">You changed the form. Click &quot;Plan with 3 agents&quot; to re-plan; checks below still use the inputs this plan was made for.</p>}
           {r.provider === "rule-based-backup" && <p className="warnbox" role="alert">AI was unavailable, so this is a labelled rule-based backup plan. It is still checked by the Devil&apos;s Advocate.</p>}
           <p>{r.summary}</p>
@@ -277,7 +278,7 @@ export default function Planner() {
                 <thead><tr><th scope="col">Due</th><th scope="col">Task</th><th scope="col">Calendar</th></tr></thead>
                 <tbody>
                   {plan.checklist.map((c, i) => (
-                    <tr key={i}><td>{c.due}</td><td>{c.task}</td>
+                    <tr key={i}><td><time dateTime={c.due}>{prettyDate(c.due)}</time></td><td>{c.task}</td>
                       <td><a href={googleCalendarLink(`${title}: ${c.task}`, c.due)} target="_blank" rel="noopener noreferrer" aria-label={`Add "${c.task}" to Google Calendar`}>Add</a></td></tr>
                   ))}
                 </tbody>
