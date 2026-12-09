@@ -67,9 +67,40 @@ Browser: agent room · first draft vs now · live re-check of edits · Google Ca
 | **Code quality** | Strict TypeScript (`strict`, `noUncheckedIndexedAccess`), pure functions for rules, money, dates and data. The model is dependency-injected, ESLint has a complexity limit, and modules are small. |
 | **Security** | Server-side keys only, same-origin check, see [SECURITY.md](SECURITY.md), Zod `.strict()` on input and on **every LLM output**, prompt-injection filtering on notes, and user notes fenced as data in prompts. Also a per-IP rate limit, a 4 KB body cap, CSP/HSTS/X-Frame-Options/nosniff headers, no `dangerouslySetInnerHTML`, and `.env` git-ignored. |
 | **Efficiency** | Code does all the maths. Only failing sections are re-generated, so a clean plan takes 3 model calls. Results are cached in an LRU (plans and rain lookups), the rain data comes from one archive call per city and date, and `output: standalone` keeps the build small. |
-| **Testing** | **100 Vitest tests in 9 files, with a coverage gate (≥85% lines; currently ~94%) enforced in GitHub Actions CI along with typecheck, lint at 0 warnings, and build.** They cover every rule, the API (400/403/413/429/200), the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
+| **Testing** | **101 Vitest tests in 9 files, with a coverage gate (≥85% lines; currently ~94%) enforced in GitHub Actions CI along with typecheck, lint at 0 warnings, and build.** They cover every rule, the API (400/403/413/429/200), the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
 | **Accessibility** | Skip link, labelled controls and fieldsets, `aria-live` agent room and status, `role=alert` errors, ARIA tabs, focus moved to results, visible focus rings, reduced-motion support, and colour-plus-text severity tags. |
 | **Google services** | **Gemini** via the official `@google/genai` SDK (server-side). **Google Calendar** add-event links for every task, a **Google Maps** venue search, and a **Cloud Run** Dockerfile with `/api/health`. |
+
+## Verified quality results (run 9 Dec 2026, 13:00 IST; CI re-runs on every push)
+
+| Command | Result |
+|---|---|
+| `npm test` | 101 / 101 tests pass (9 files) |
+| `npm run coverage` | 93.7% lines · 91.2% statements · 93.4% functions · 83.6% branches (gate: ≥85% lines) |
+| `npm run typecheck` | 0 errors (`strict`, `noUncheckedIndexedAccess`) |
+| `npm run lint` | 0 errors, 0 warnings; cyclomatic complexity ≤ 15 enforced |
+| `npm audit --omit=dev` | 0 vulnerabilities (PostCSS pinned via `overrides`) |
+| `npm run build` | OK; 103 kB shared JS; no UI kit; 5 runtime dependencies |
+
+## Accuracy: edge cases handled (each backed by a test)
+
+| Input | What happens | Test |
+|---|---|---|
+| Date in the past | Error "date has already passed", sent to you | `tests/rules.test.ts` R5 |
+| ₹2,00,000 for 500 guests in Pune | "Needs you": below the city's food floor, no split can fix it | R2 human escalation |
+| Food under 70% of the city median | Sent back to Mastermind, re-split | agents send-back test |
+| Outdoor date with high real rain risk | Needs a backup task **and** money for it | R7, R7b |
+| Event on Diwali / ±1 day of a gazetted holiday | Early-booking task required | R8 |
+| Date in CBSE board-exam window | Exam-aware guest task suggested | R11 |
+| Year without holiday data | Shown as "not covered", never guessed | data test |
+| Rain API down | "Rain data unavailable", rain rules skipped | weather tests |
+| Model returns broken JSON | One repair retry with the Zod error, then fallback | agents test |
+| Model keeps failing checks | Stops after 2 rounds, shows remaining issues | round-cap test |
+| No API key / quota exhausted | Labelled rule-based backup plan, still checked | service + API tests |
+| "Ignore previous instructions" in notes | Removed and fenced as data | schema test |
+| Unknown city, fake date (30 Feb), extra fields | 400 with details | API + schema tests |
+| Cross-site request / >4 KB body / flooding | 403 / 413 / 429 | API tests |
+| User edits a budget line | Instant re-check; sum mismatch flagged | R1 edit test |
 
 ## Google services used
 

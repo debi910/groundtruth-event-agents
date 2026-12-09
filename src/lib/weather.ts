@@ -79,24 +79,28 @@ export async function getRainRisk(
       const n = rainProbabilityFromSeries(json.daily, date);
       if (n.total) out.nearby.push({ date, probability: Math.round(n.probability * 100) / 100 });
     }
-    const ahead = daysBetween(today, eventDate);
-    if (ahead >= 0 && ahead <= 14) {
-      try {
-        const f = await fetcher(
-          `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_probability_max&timezone=Asia%2FKolkata&start_date=${eventDate}&end_date=${addDays(eventDate, 0)}`,
-          { signal: AbortSignal.timeout(5000) },
-        );
-        if (f.ok) {
-          const fj = (await f.json()) as { daily?: { precipitation_probability_max?: (number | null)[] } };
-          const p = fj.daily?.precipitation_probability_max?.[0];
-          if (typeof p === "number") out.forecastProbability = p / 100;
-        }
-      } catch {
-        /* forecast is optional */
-      }
-    }
+    const forecast = await getForecast(lat, lon, eventDate, today, fetcher);
+    if (forecast !== undefined) out.forecastProbability = forecast;
     return out;
   } catch (e) {
     return { status: "unavailable", reason: e instanceof Error ? e.message : "network error" };
+  }
+}
+
+/** Live forecast probability (0-1) when the event is within 14 days; undefined otherwise or on failure. */
+async function getForecast(lat: number, lon: number, eventDate: string, today: string, fetcher: Fetcher): Promise<number | undefined> {
+  const ahead = daysBetween(today, eventDate);
+  if (ahead < 0 || ahead > 14) return undefined;
+  try {
+    const f = await fetcher(
+      `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=precipitation_probability_max&timezone=Asia%2FKolkata&start_date=${eventDate}&end_date=${eventDate}`,
+      { signal: AbortSignal.timeout(5000) },
+    );
+    if (!f.ok) return undefined;
+    const fj = (await f.json()) as { daily?: { precipitation_probability_max?: (number | null)[] } };
+    const p = fj.daily?.precipitation_probability_max?.[0];
+    return typeof p === "number" ? p / 100 : undefined;
+  } catch {
+    return undefined;
   }
 }

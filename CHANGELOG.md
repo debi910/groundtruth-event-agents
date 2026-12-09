@@ -17,3 +17,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 12:38 IST: Research-backed checks: CBSE 2027 exam clash (R11), funded rain backup (R7b), real flood incident links; 97 tests.
 - 12:45 IST: What-if date finder (±14 days, code-scored on rain/holiday/exam data, one-click re-plan); 100 tests.
 - 12:42 IST: Weekday-correct dates in checklist and title (computed in code).
+- 13:00 IST: Audit pass: rules split into one function per check, UI split into components, complexity ≤15 at 0 lint warnings, PostCSS override (npm audit 0), verified-results and edge-case tables.
