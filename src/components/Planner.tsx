@@ -164,7 +164,7 @@ export default function Planner() {
       const out = await callApi("trio", body);
       setPlanned(body);
       setData(out);
-      setTimeout(() => resultsRef.current?.focus(), 50);
+      setTimeout(() => { resultsRef.current?.focus({ preventScroll: true }); resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }); }, 50);
     } catch (e) {
       setError(errMsg(e, "Something went wrong."));
     } finally {
