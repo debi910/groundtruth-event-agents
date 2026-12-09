@@ -9,7 +9,7 @@ export const runtime = "nodejs";
 export const maxDuration = 60;
 
 const limiter = new RateLimiter(Number(process.env.RATE_LIMIT_PER_MIN || 8), 60_000);
-const BodySchema = z.object({ input: EventInputSchema, mode: z.enum(["trio", "single"]).default("trio") }).strict();
+const BodySchema = z.object({ input: EventInputSchema, mode: z.enum(["trio", "single", "plain"]).default("trio") }).strict();
 
 export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";

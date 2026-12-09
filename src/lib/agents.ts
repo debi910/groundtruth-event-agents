@@ -6,6 +6,16 @@ import { budgetFromPercents, runRules, scoreIssues, type Issue, type Plan } from
 import { CriticSchema, EVENT_LABELS, MastermindSchema, SinglePlanSchema, WorkhorseSchema, type EventInput, type MastermindOut } from "./schema";
 
 export const MAX_ROUNDS = 2;
+/** Serverless functions are capped at 60 s: keep each call and the whole loop inside that. */
+export const CALL_TIMEOUT_MS = 20_000;
+export const LOOP_BUDGET_MS = 38_000;
+
+function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error(`model call timed out after ${ms} ms`)), ms);
+    p.then((v) => { clearTimeout(t); resolve(v); }, (e) => { clearTimeout(t); reject(e); });
+  });
+}
 
 export type Agent = "Mastermind" | "Workhorse" | "Devil's Advocate" | "System";
 export interface TraceStep {
@@ -17,7 +27,7 @@ export interface TraceStep {
 }
 
 export interface PlanResult {
-  mode: "trio" | "single";
+  mode: "trio" | "single" | "plain";
   plan: Plan;
   summary: string;
   issues: Issue[]; // final, from code rules
@@ -29,7 +39,7 @@ export interface PlanResult {
   llmCalls: number;
 }
 
-function brief(input: EventInput, g: Grounding): string {
+function brief(input: EventInput, g: Grounding, withFacts = true): string {
   return `EVENT: ${EVENT_LABELS[input.eventType]} in ${g.cityName}
 EVENT DATE: ${input.date}
 TODAY: ${g.today}
@@ -37,10 +47,7 @@ BUDGET: ₹${input.budget}
 GUESTS: ${input.guests}
 FOOD: ${input.food === "veg" ? "vegetarian" : "non-vegetarian"}
 VENUE: ${input.venue}
-<user_notes>${input.notes || "none"}</user_notes>
-
-FACT SHEET:
-${groundingFacts(g, input)}`;
+<user_notes>${input.notes || "none"}</user_notes>${withFacts ? `\n\nFACT SHEET:\n${groundingFacts(g, input)}` : ""}`;
 }
 
 /** Call the model, parse JSON, validate with Zod; one repair retry on invalid output. */
@@ -48,7 +55,7 @@ async function callJson<T>(model: Model, system: string, user: string, schema: Z
   let lastErr = "";
   for (let attempt = 0; attempt < 2; attempt++) {
     const prompt = attempt === 0 ? user : `${user}\n\nYour previous reply was invalid (${lastErr}). Return valid JSON matching the OUTPUT FORMAT exactly.`;
-    const { text, provider } = await model(system, prompt);
+    const { text, provider } = await withTimeout(model(system, prompt), CALL_TIMEOUT_MS);
     counter.n++;
     counter.provider = provider;
     try {
@@ -98,6 +105,10 @@ export async function runTrio(input: EventInput, g: Grounding, model: Model): Pr
   while (rounds < MAX_ROUNDS) {
     const fixable = issues.filter((i) => i.route === "fixable");
     if (!fixable.length) break;
+    if (Date.now() - t0 > LOOP_BUDGET_MS) {
+      log("System", "Time budget reached: stopped send-back, remaining issues shown to you");
+      break;
+    }
     rounds++;
     const budgetIssues = fixable.filter((i) => i.section === "budget");
     const workIssues = fixable.filter((i) => i.section !== "budget");
@@ -130,7 +141,8 @@ export async function runTrio(input: EventInput, g: Grounding, model: Model): Pr
 
   // Non-blocking common-sense pass (research: LLM critics add false positives, so they advise, never block).
   let advisories: { section: string; message: string }[] = [];
-  try {
+  if (Date.now() - t0 > LOOP_BUDGET_MS) log("Devil's Advocate", "Common-sense review skipped (time budget)");
+  else try {
     const c = await callJson(model, CRITIC_SYSTEM, `${base}\n\nPLAN:\n${JSON.stringify({ budget: plan.budget, schedule: plan.schedule, checklist: plan.checklist })}`, CriticSchema, counter);
     advisories = c.issues;
     log("Devil's Advocate", `Common-sense review: ${advisories.length} advisory note(s)`);
@@ -146,16 +158,16 @@ export async function runTrio(input: EventInput, g: Grounding, model: Model): Pr
 }
 
 /** Baseline: one prompt, same facts, no verifier loop. Scored by the same rules. */
-export async function runSingle(input: EventInput, g: Grounding, model: Model): Promise<PlanResult> {
+export async function runSingle(input: EventInput, g: Grounding, model: Model, withFacts = true): Promise<PlanResult> {
   const t0 = Date.now();
   const counter = { n: 0, provider: "" };
-  const out = await callJson(model, SINGLE_PROMPT_SYSTEM, brief(input, g), SinglePlanSchema, counter);
+  const out = await callJson(model, SINGLE_PROMPT_SYSTEM, brief(input, g, withFacts), SinglePlanSchema, counter);
   const plan: Plan = { budgetPercents: out.budgetPercents, budget: budgetFromPercents(input.budget, out.budgetPercents), schedule: out.schedule, checklist: out.checklist };
   const issues = runRules(plan, input, g);
   return {
-    mode: "single",
+    mode: withFacts ? "single" : "plain",
     plan,
-    summary: "Single-prompt baseline",
+    summary: withFacts ? "Single prompt with the same fact sheet" : "Plain single prompt (no real-world facts)",
     issues,
     firstDraftIssues: issues,
     advisories: [],

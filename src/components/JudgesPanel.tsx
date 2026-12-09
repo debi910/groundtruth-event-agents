@@ -4,6 +4,7 @@ interface Bench {
   status: string;
   n?: number;
   ranAt?: string;
+  plain?: { errorsPerPlan: number; plansWithErrors: number; byRule: Record<string, number> };
   single?: { errorsPerPlan: number; plansWithErrors: number; byRule: Record<string, number> };
   trio?: { errorsPerPlan: number; plansWithErrors: number; byRule: Record<string, number>; avgCalls: number };
   note?: string;
@@ -14,15 +15,16 @@ export default function JudgesPanel() {
   return (
     <section className="card judges" aria-labelledby="judges-h">
       <h2 id="judges-h">For judges: claim → evidence</h2>
-      <h3>Benchmark: single prompt vs our trio (same facts, same model, same checks)</h3>
-      {b.status === "ok" && b.single && b.trio ? (
+      <h3>Benchmark: plain AI vs our trio (same model, same coded checks)</h3>
+      {b.status === "ok" && b.plain && b.single && b.trio ? (
         <table>
           <caption className="sr">Errors per plan from code checks</caption>
           <thead>
             <tr><th scope="col">Method</th><th scope="col">Errors per plan</th><th scope="col">Plans with ≥1 error</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Single prompt (baseline)</th><td>{b.single.errorsPerPlan}</td><td>{b.single.plansWithErrors}/{b.n}</td></tr>
+            <tr><th scope="row">Plain single prompt (typical entry)</th><td>{b.plain.errorsPerPlan}</td><td>{b.plain.plansWithErrors}/{b.n}</td></tr>
+            <tr><th scope="row">Single prompt + our real-world facts</th><td>{b.single.errorsPerPlan}</td><td>{b.single.plansWithErrors}/{b.n}</td></tr>
             <tr><th scope="row">GroundTruth trio</th><td>{b.trio.errorsPerPlan}</td><td>{b.trio.plansWithErrors}/{b.n}</td></tr>
           </tbody>
         </table>

@@ -117,3 +117,15 @@ describe("rule-based backup", () => {
     expect(tasks).toMatch(/Diwali/);
   });
 });
+
+describe("plain baseline", () => {
+  it("omits the fact sheet so we can measure what grounding adds", async () => {
+    const i = baseInput({ date: "2027-10-29" });
+    let seen = "";
+    const model: Model = async (_s, u) => { seen = u; return { text: JSON.stringify({ budgetPercents: mmGood.budgetPercents, schedule, checklist }), provider: "fake" }; };
+    const r = await runSingle(i, g(i), model, false);
+    expect(r.mode).toBe("plain");
+    expect(seen).not.toMatch(/FACT SHEET/);
+    expect(r.issues.map((x) => x.rule)).toContain("R8 holiday-clash");
+  });
+});

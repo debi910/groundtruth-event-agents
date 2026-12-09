@@ -10,3 +10,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 12:05 IST: 82 Vitest tests (rules, agents loop with fake model, data, weather, guards, exports, service).
 - 12:20 IST: README (evaluator table, coverage, data licences), PROMPTS.md, 30-event benchmark set + eval script; Gemini 3.x model defaults.
 - 11:47 IST: Deployed to Vercel: https://groundtruth-event-agents.vercel.app
+- 11:58 IST: Fix serverless timeout (per-call 20 s timeout, 38 s loop budget); benchmark adds 'plain' baseline (no facts) and is resumable.

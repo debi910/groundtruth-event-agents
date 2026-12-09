@@ -17,7 +17,7 @@ export interface PlanDeps {
   today?: string;
 }
 
-export async function planEvent(input: EventInput, mode: "trio" | "single", deps: PlanDeps) {
+export async function planEvent(input: EventInput, mode: "trio" | "single" | "plain", deps: PlanDeps) {
   const today = deps.today ?? todayIST();
   const key = JSON.stringify([mode, today, input]);
   const hit = planCache.get(key);
@@ -36,9 +36,9 @@ export async function planEvent(input: EventInput, mode: "trio" | "single", deps
   if (!deps.model) result = fallbackPlan(input, grounding, "no API key configured");
   else {
     try {
-      result = mode === "single" ? await runSingle(input, grounding, deps.model) : await runTrio(input, grounding, deps.model);
+      result = mode === "trio" ? await runTrio(input, grounding, deps.model) : await runSingle(input, grounding, deps.model, mode === "single");
     } catch (e) {
-      if (mode === "single") throw e;
+      if (mode !== "trio") throw e;
       result = fallbackPlan(input, grounding, e instanceof Error ? e.message.slice(0, 120) : "model error");
     }
   }
