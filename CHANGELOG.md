@@ -12,3 +12,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 11:47 IST: Deployed to Vercel: https://groundtruth-event-agents.vercel.app
 - 11:58 IST: Fix serverless timeout (per-call 20 s timeout, 38 s loop budget); benchmark adds 'plain' baseline (no facts) and is resumable.
 - 12:15 IST: Benchmark results (25/30 scored): avoidable errors plain 23, single+facts 11, trio 1.
+- 12:20 IST: CI (typecheck, lint 0 warnings, coverage gate, build), API tests, origin check, SECURITY.md, Google services table, 44px targets.

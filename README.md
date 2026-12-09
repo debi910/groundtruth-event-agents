@@ -62,11 +62,20 @@ Browser: agent room · first draft vs now · live re-check of edits · Google Ca
 |---|---|
 | **Problem alignment** | The exact inputs (type, date, budget, guests), the three named agents with the brief's roles, and the three outputs (schedule, budget split, checklist). See the coverage table below. |
 | **Code quality** | Strict TypeScript (`strict`, `noUncheckedIndexedAccess`), pure functions for rules, money, dates and data. The model is dependency-injected, ESLint has a complexity limit, and modules are small. |
-| **Security** | Server-side keys only, Zod `.strict()` on input and on **every LLM output**, prompt-injection filtering on notes, and user notes fenced as data in prompts. Also a per-IP rate limit, a 4 KB body cap, CSP/HSTS/X-Frame-Options/nosniff headers, no `dangerouslySetInnerHTML`, and `.env` git-ignored. |
+| **Security** | Server-side keys only, same-origin check, see [SECURITY.md](SECURITY.md), Zod `.strict()` on input and on **every LLM output**, prompt-injection filtering on notes, and user notes fenced as data in prompts. Also a per-IP rate limit, a 4 KB body cap, CSP/HSTS/X-Frame-Options/nosniff headers, no `dangerouslySetInnerHTML`, and `.env` git-ignored. |
 | **Efficiency** | Code does all the maths. Only failing sections are re-generated, so a clean plan takes 3 model calls. Results are cached in an LRU (plans and rain lookups), the rain data comes from one archive call per city and date, and `output: standalone` keeps the build small. |
-| **Testing** | **83 Vitest tests in 8 files.** They cover every rule, the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
+| **Testing** | **91 Vitest tests in 9 files, with a coverage gate (≥85% lines; currently ~94%) enforced in GitHub Actions CI along with typecheck, lint at 0 warnings, and build.** They cover every rule, the API (400/403/413/429/200), the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
 | **Accessibility** | Skip link, labelled controls and fieldsets, `aria-live` agent room and status, `role=alert` errors, ARIA tabs, focus moved to results, visible focus rings, reduced-motion support, and colour-plus-text severity tags. |
 | **Google services** | **Gemini** via the official `@google/genai` SDK (server-side). **Google Calendar** add-event links for every task, a **Google Maps** venue search, and a **Cloud Run** Dockerfile with `/api/health`. |
+
+## Google services used
+
+| Service | What it does here | File |
+|---|---|---|
+| Gemini API (`@google/genai`, Gemini 3.5 Flash-Lite → 3.8 Flash) | Mastermind, Workhorse and the Devil's Advocate common-sense pass, with JSON output | `src/lib/llm.ts`, `src/lib/agents.ts` |
+| Google Calendar | An "Add" link on every checklist task (all-day event on its due date) | `src/lib/export.ts` |
+| Google Maps | A venue search for the chosen city and venue type | `src/lib/export.ts` |
+| Google Cloud Run | Production Dockerfile (standalone, non-root, health check) | `Dockerfile`, `src/app/api/health/route.ts` |
 
 ## Requirement coverage
 

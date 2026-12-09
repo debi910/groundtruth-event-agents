@@ -16,6 +16,11 @@ export async function POST(req: Request) {
   const rl = limiter.check(ip);
   if (!rl.ok) return NextResponse.json({ error: "Too many requests. Try again shortly." }, { status: 429, headers: { "Retry-After": String(rl.retryAfter) } });
 
+  // Same-origin only: blocks other sites from spending our model quota from a user's browser.
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) return NextResponse.json({ error: "Cross-origin requests are not allowed." }, { status: 403 });
+
   const len = Number(req.headers.get("content-length") || 0);
   if (len > 4_000) return NextResponse.json({ error: "Request too large." }, { status: 413 });
 

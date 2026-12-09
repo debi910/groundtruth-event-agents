@@ -1,7 +1,8 @@
 import { FlatCompat } from "@eslint/eslintrc";
 const compat = new FlatCompat({ baseDirectory: import.meta.dirname });
-export default [
+const config = [
+  { ignores: [".next/**", "node_modules/**", "scripts/**", "coverage/**", "next-env.d.ts"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
-  { rules: { complexity: ["warn", 30] } },
-  { ignores: [".next/**", "node_modules/**", "scripts/**"] },
+  { rules: { complexity: ["warn", 30], "no-console": ["warn", { allow: ["error"] }] } },
 ];
+export default config;

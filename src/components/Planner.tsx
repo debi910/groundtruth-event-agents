@@ -122,7 +122,8 @@ export default function Planner() {
             </button>
           ))}
         </div>
-        <form onSubmit={(e) => { e.preventDefault(); submit(input); }} className="grid">
+        <p id="form-hint" className="muted">Budget in rupees for the whole event. Rain, holidays and food prices are looked up for the city and date you pick.</p>
+        <form onSubmit={(e) => { e.preventDefault(); submit(input); }} className="grid" aria-describedby="form-hint">
           <label>Event type
             <select value={input.eventType} onChange={(e) => set("eventType", e.target.value as EventInput["eventType"])}>
               {EVENT_TYPES.map((t) => <option key={t} value={t}>{EVENT_LABELS[t]}</option>)}
