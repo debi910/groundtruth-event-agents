@@ -41,7 +41,12 @@ export function fallbackPlan(input: EventInput, g: Grounding, reason: string): P
   if (g.holidays.covered && g.holidays.clashes.length)
     checklist.push({ task: `Book vendors early: date is near ${g.holidays.clashes[0]!.holiday.name} (holiday)`, due: addDays(g.today, Math.round(lead * 0.1)), category: "vendors" });
   const budgetPercents = SPLITS[input.eventType].map(([category, percent]) => ({ category, percent }));
-  if (input.venue === "outdoor" && g.rain.status === "ok" && g.rain.probability >= 0.3) budgetPercents.push({ category: "Rain backup (tent)", percent: 6 });
+  if (input.venue === "outdoor" && g.rain.status === "ok" && g.rain.probability >= 0.3) {
+    // Fund the tent from the largest line so the split still totals 100%.
+    const largest = budgetPercents.reduce((a, b) => (b.percent > a.percent ? b : a));
+    largest.percent -= 6;
+    budgetPercents.push({ category: "Rain backup (tent)", percent: 6 });
+  }
   if (g.exams.length)
     checklist.push({ task: `Check guests' board exam dates (${g.exams[0]})`, due: addDays(g.today, Math.round(lead * 0.2)), category: "guests" });
   const plan: Plan = {

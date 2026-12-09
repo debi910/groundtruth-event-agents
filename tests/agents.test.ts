@@ -116,6 +116,13 @@ describe("rule-based backup", () => {
     expect(tasks).toMatch(/rain/);
     expect(tasks).toMatch(/Diwali/);
   });
+  it("keeps the split at 100% when it funds a rain tent", () => {
+    const i = baseInput({ venue: "outdoor", date: "2027-07-10" });
+    const r = fallbackPlan(i, g(i, heavyRain), "x");
+    expect(r.plan.budgetPercents.reduce((s, b) => s + b.percent, 0)).toBe(100);
+    expect(r.plan.budgetPercents.some((b) => /Rain backup/.test(b.category))).toBe(true);
+    expect(r.issues.filter((x) => x.rule === "R1")).toEqual([]);
+  });
 });
 
 describe("plain baseline", () => {
