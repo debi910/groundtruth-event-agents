@@ -29,7 +29,20 @@ Why this design: LLMs critiquing their own plans make them *worse*, while extern
 ## Results: ours vs a single prompt
 See [`results/benchmark.json`](results/benchmark.json), produced by [`scripts/eval.mjs`](scripts/eval.mjs) on the 30 held-out events in [`data/benchmark-events.json`](data/benchmark-events.json). The events cover 6 cities × 5 types, with monsoon dates, holiday dates and tight budgets. The setup is fair: the **same fact sheet, same model and same checks** for both methods.
 
-_Results table is filled in from the live run; see the "For judges" panel in the app._
+**Run on 9 Dec 2026 against the live app with Gemini 3.5 Flash-Lite. 25 of 30 events were scored.**
+
+| Method | Avoidable errors in 25 plans | Errors per plan | Plans with ≥1 error | Model calls per plan |
+|---|---|---|---|---|
+| Plain single prompt (what a typical entry does) | 23 | 1.16 | 21/25 | 1 |
+| Single prompt + our real-world fact sheet | 11 | 0.68 | 14/25 | 1 |
+| **GroundTruth trio (coded Devil's Advocate + send-back)** | **1** | **0.28** | **7/25** | 3.7 |
+
+**Ours: 1 avoidable mistake in 25 plans. Plain AI: 23.**
+- The plain prompt's mistakes were unacknowledged holiday clashes (13), food money below the city's plate floor (14), a missing rain plan, and an overlapping slot.
+- Real-world facts alone halve the mistakes. The Devil's Advocate loop removes almost all the rest.
+- 6 events have a budget per guest that no split can fix. Every method scores one unavoidable error there, and GroundTruth hands it to the user as "Needs you" instead of pretending.
+- **Not scored:** in 5 events (E19, E24, E27, E29, E30), the trio hit the free-tier quota or the 38-second time budget and fell back to the labelled rule-based plan. Those 5 are excluded for all three methods.
+- The checks are our own rules. That's a limitation: they measure the mistakes we chose to check for, not overall plan quality.
 
 ## How the solution works
 ```

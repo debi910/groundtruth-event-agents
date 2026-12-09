@@ -1364,5 +1364,12 @@
     "rounds": 0
    }
   }
- ]
+ ],
+ "impossibleBudgetEvents": 6,
+ "avoidableErrors": {
+  "plain": 23,
+  "single": 11,
+  "trio": 1
+ },
+ "excludedReason": "5 trio runs (E19, E24, E27, E29, E30) hit the free-tier quota / 38 s time budget and fell back to the labelled rule-based plan, so they are excluded for all three methods."
 }
