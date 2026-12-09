@@ -15,3 +15,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 12:20 IST: CI (typecheck, lint 0 warnings, coverage gate, build), API tests, origin check, SECURITY.md, Google services table, 44px targets.
 - 12:32 IST: Fix: live re-check uses the inputs the plan was made for; banner when the form changes after planning.
 - 12:38 IST: Research-backed checks: CBSE 2027 exam clash (R11), funded rain backup (R7b), real flood incident links; 97 tests.
+- 12:45 IST: What-if date finder (±14 days, code-scored on rain/holiday/exam data, one-click re-plan); 100 tests.

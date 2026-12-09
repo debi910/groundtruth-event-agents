@@ -5,6 +5,35 @@ import { examClashes, EXAM_SOURCE } from "./data/exams";
 import type { EventInput } from "./schema";
 import { RAIN_SOURCE, type RainRisk } from "./weather";
 
+export interface DateOption {
+  date: string;
+  rain: number | null;
+  holiday: string | null;
+  exams: string[];
+  risk: number; // lower is better; computed in code
+}
+
+/**
+ * What-if date finder (pure code, no AI): score every date within ±14 days on the same
+ * real data (rain only counts for outdoor venues; holiday +0.3; exam window +0.2) and
+ * return the 3 lowest-risk dates that are still in the future and different from the chosen one.
+ */
+export function dateAlternatives(input: EventInput, today: string, rain: RainRisk): DateOption[] {
+  const nearby = rain.status === "ok" && rain.nearby?.length ? rain.nearby : null;
+  const candidates = nearby ? nearby.map((n) => ({ date: n.date, p: n.probability as number | null })) : [];
+  return candidates
+    .filter((c) => c.date !== input.date && daysBetween(today, c.date) > 0)
+    .map((c) => {
+      const h = findHolidayClashes(c.date, 0);
+      const holiday = h.covered && h.clashes[0] ? h.clashes[0].holiday.name : null;
+      const exams = examClashes(c.date);
+      const rainPart = input.venue === "outdoor" && c.p !== null ? c.p : 0;
+      return { date: c.date, rain: c.p, holiday, exams, risk: Math.round((rainPart + (holiday ? 0.3 : 0) + (exams.length ? 0.2 : 0)) * 100) / 100 };
+    })
+    .sort((a, b) => a.risk - b.risk || Math.abs(daysBetween(input.date, a.date)) - Math.abs(daysBetween(input.date, b.date)))
+    .slice(0, 3);
+}
+
 /** Real-world facts the agents must respect. Computed by code, cited, never invented. */
 export interface Grounding {
   today: string;
@@ -15,6 +44,7 @@ export interface Grounding {
   holidays: HolidayResult;
   rain: RainRisk;
   exams: string[];
+  alternatives: DateOption[];
   sources: { label: string; url: string }[];
 }
 
@@ -30,6 +60,7 @@ export function buildGrounding(input: EventInput, today: string, rain: RainRisk)
     holidays: findHolidayClashes(input.date, 1),
     rain,
     exams: examClashes(input.date),
+    alternatives: dateAlternatives(input, today, rain),
     sources: [
       { label: COST_SOURCE.label, url: COST_SOURCE.url },
       { label: HOLIDAY_SOURCE.label, url: HOLIDAY_SOURCE.url },

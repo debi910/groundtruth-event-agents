@@ -13,16 +13,18 @@ Event planning for Indian households, colleges, companies and community groups: 
 1. **Ground first (code).** From the user's inputs, code builds a fact sheet with sources:
    - **Rain:** share of days with ≥2.5 mm rain (IMD's "rainy day") within ±3 days of the date, over the last 10 years, from the [Open-Meteo historical archive](https://open-meteo.com/en/docs/historical-weather-api). It adds a live forecast if the event is within 14 days.
    - **Holidays:** gazetted holidays within ±1 day, from the [DoPT 2027 list](https://www.staffnews.in/2026/07/list-of-holidays-for-the-year-2027-gazetted.html).
+   - **Board exams:** whether the date falls in the CBSE 2027 Class 10/12 exam window, from the [official date sheet (All India Radio)](https://newsonair.gov.in/cbse-releases-2027-board-exam-date-sheet-exams-begin-16th-february/).
    - **Food prices:** the city's median price per plate from the [VenueLook Venue Price Index, Dec 2026](https://www.venuelook.com/costs/venue-prices-in-india) (35,845 listings).
 2. **Mastermind (Gemini)** breaks the job down and assigns it. It returns a budget split *as percentages* and instructions for each section.
 3. **Code computes rupees.** Percentages become exact rupee amounts using the largest-remainder method, so every line adds up to the total, to the rupee.
 4. **Workhorse (Gemini)** completes each step: the day-of schedule and a dated checklist.
 5. **Devil's Advocate** checks for mistakes and sends work back:
-   - **10 coded checks** in [`src/lib/rules.ts`](src/lib/rules.ts): budget sums, food per guest vs the city median, contingency, due dates between today and the event, lead time, slot overlaps, rain plan, holiday clash, required tasks per event type, and plan depth.
+   - **12 coded checks** in [`src/lib/rules.ts`](src/lib/rules.ts): budget sums, food per guest vs the city median, contingency, due dates between today and the event, lead time, slot overlaps, rain plan, **funded rain backup**, holiday clash, **CBSE board-exam clash**, required tasks per event type, and plan depth.
    - **Targeted send-back:** only failing sections go back, only to the agent that owns them (budget to Mastermind, schedule and checklist to Workhorse), for at most 2 rounds.
    - **AI common-sense pass:** advisory only, so it never blocks a plan.
    - **Human escalation:** issues no split can fix (for example, the whole budget per guest is below the city's food floor) go to **you**, not back to the AI.
-6. **You edit, it re-checks.** Change any budget line and the same rules re-run instantly in the browser.
+6. **What if you moved the date?** Code scores every date within ±2 weeks on the same real data (10-year rain, holidays, exam window) and offers the 3 safest, each with one-click re-plan. No AI is involved, so the numbers can't be hallucinated.
+7. **You edit, it re-checks.** Change any budget line and the same rules re-run instantly in the browser.
 
 Why this design: LLMs critiquing their own plans make them *worse*, while external sound verifiers help ([Valmeekam, Marquez & Kambhampati, arXiv:2310.08118](https://arxiv.org/abs/2310.08118)). Extra review rounds add false positives ([arXiv:2603.16244](https://arxiv.org/pdf/2603.16244)). So the Devil's Advocate is mostly code, and the loop is capped.
 
@@ -64,7 +66,7 @@ Browser: agent room · first draft vs now · live re-check of edits · Google Ca
 | **Code quality** | Strict TypeScript (`strict`, `noUncheckedIndexedAccess`), pure functions for rules, money, dates and data. The model is dependency-injected, ESLint has a complexity limit, and modules are small. |
 | **Security** | Server-side keys only, same-origin check, see [SECURITY.md](SECURITY.md), Zod `.strict()` on input and on **every LLM output**, prompt-injection filtering on notes, and user notes fenced as data in prompts. Also a per-IP rate limit, a 4 KB body cap, CSP/HSTS/X-Frame-Options/nosniff headers, no `dangerouslySetInnerHTML`, and `.env` git-ignored. |
 | **Efficiency** | Code does all the maths. Only failing sections are re-generated, so a clean plan takes 3 model calls. Results are cached in an LRU (plans and rain lookups), the rain data comes from one archive call per city and date, and `output: standalone` keeps the build small. |
-| **Testing** | **91 Vitest tests in 9 files, with a coverage gate (≥85% lines; currently ~94%) enforced in GitHub Actions CI along with typecheck, lint at 0 warnings, and build.** They cover every rule, the API (400/403/413/429/200), the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
+| **Testing** | **100 Vitest tests in 9 files, with a coverage gate (≥85% lines; currently ~94%) enforced in GitHub Actions CI along with typecheck, lint at 0 warnings, and build.** They cover every rule, the API (400/403/413/429/200), the agent loop with a scripted fake model (send-back routing, round cap, human escalation, JSON repair), data integrity, rain maths and failure modes, guards, exports and the service. Run `npm test`. |
 | **Accessibility** | Skip link, labelled controls and fieldsets, `aria-live` agent room and status, `role=alert` errors, ARIA tabs, focus moved to results, visible focus rings, reduced-motion support, and colour-plus-text severity tags. |
 | **Google services** | **Gemini** via the official `@google/genai` SDK (server-side). **Google Calendar** add-event links for every task, a **Google Maps** venue search, and a **Cloud Run** Dockerfile with `/api/health`. |
 
@@ -94,6 +96,7 @@ Browser: agent room · first draft vs now · live re-check of edits · Google Ca
 | Rain history | Open-Meteo Historical API (ERA5) | CC BY 4.0 | 10 years, daily, by coordinates | **Real** reanalysis; known to over-count light-rain days vs rain gauges, so treat the % as an upper bound |
 | Live forecast | Open-Meteo Forecast API | CC BY 4.0 | ≤14 days ahead | **Real** |
 | Holidays | DoPT O.M. 12/2/2023-JCA (16 Jul 2026), via staffnews.in | Government order (public) | 2027 only; other years shown as "not covered" | **Real** |
+| Board exams | CBSE 2027 date sheet via All India Radio News | Government announcement (public) | 16 Feb – 9 Apr 2027 | **Real** |
 | Per-plate prices | VenueLook Venue Price Index, Dec 2026 | Public web page, cited, figures only | 12 cities, veg median; non-veg derived from national ratio | **Real** listing *starting* prices; a **proxy** for final bills |
 
 ## Real vs simulated

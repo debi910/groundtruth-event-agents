@@ -60,3 +60,7 @@ td input { width: 140px; }
 .compare { margin-top: 14px; border-top: 2px dashed var(--line); }
 .foot { max-width: 980px; margin: 0 auto 40px; padding: 0 16px; color: var(--muted); font-size: .85rem; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.whatif { background: #f2fbf6; border: 1px solid #bfe3cf; border-radius: 10px; padding: 6px 14px; margin: 10px 0; }
+.whatif tr.current td { font-weight: 700; }
+details summary { cursor: pointer; font-size: .85rem; color: var(--indigo); }
+details ul { padding-left: 18px; margin: 4px 0; font-size: .82rem; }

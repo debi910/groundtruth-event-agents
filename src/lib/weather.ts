@@ -14,7 +14,7 @@ export const RAIN_SOURCE = {
 };
 
 export type RainRisk =
-  | { status: "ok"; probability: number; rainyDays: number; sampleDays: number; years: string; forecastProbability?: number }
+  | { status: "ok"; probability: number; rainyDays: number; sampleDays: number; years: string; forecastProbability?: number; nearby?: { date: string; probability: number }[] }
   | { status: "unavailable"; reason: string };
 
 export interface DailySeries {
@@ -72,6 +72,13 @@ export async function getRainRisk(
       sampleDays: r.total,
       years: `${r.years[0]}–${r.years[r.years.length - 1]}`,
     };
+    // What-if: the same 10-year statistic for every date within ±14 days of the event.
+    out.nearby = [];
+    for (let d = -14; d <= 14; d++) {
+      const date = addDays(eventDate, d);
+      const n = rainProbabilityFromSeries(json.daily, date);
+      if (n.total) out.nearby.push({ date, probability: Math.round(n.probability * 100) / 100 });
+    }
     const ahead = daysBetween(today, eventDate);
     if (ahead >= 0 && ahead <= 14) {
       try {

@@ -193,6 +193,24 @@ export default function Planner() {
             <div><b>Readiness</b><span className="big">{score.readiness}/100</span><span className="muted">{g.daysUntil} days to go</span></div>
           </div>
 
+          {g.alternatives.length > 0 && (
+            <div className="whatif">
+              <h3>What if you moved the date? (±2 weeks, same real data, computed by code)</h3>
+              <table>
+                <thead><tr><th scope="col">Date</th><th scope="col">Rain (10-yr)</th><th scope="col">Holiday</th><th scope="col">Board exams</th><th scope="col"><span className="sr">Action</span></th></tr></thead>
+                <tbody>
+                  <tr className="current"><td>{planned.date} (yours)</td><td>{g.rain.status === "ok" ? `${Math.round(g.rain.probability * 100)}%` : "n/a"}</td><td>{g.holidays.covered && g.holidays.clashes.length ? g.holidays.clashes[0]!.holiday.name : "—"}</td><td>{g.exams.length ? "Yes" : "—"}</td><td /></tr>
+                  {g.alternatives.map((a) => (
+                    <tr key={a.date}>
+                      <td>{a.date}</td><td>{a.rain === null ? "n/a" : `${Math.round(a.rain * 100)}%`}</td><td>{a.holiday ?? "—"}</td><td>{a.exams.length ? "Yes" : "—"}</td>
+                      <td><button type="button" disabled={!!busy} onClick={() => { const next = { ...planned, date: a.date }; setInput(next); submit(next); }}>Re-plan for {a.date}</button></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
           <h3>Agent room</h3>
           <ol className="trace" aria-live="polite">
             {r.trace.map((t, i) => (

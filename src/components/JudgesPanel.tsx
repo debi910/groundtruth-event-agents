@@ -43,7 +43,7 @@ export default function JudgesPanel() {
           <tr><td>Inputs: event type, date, budget, guests</td><td>Form · src/lib/schema.ts (Zod)</td></tr>
           <tr><td>Mastermind breaks down and assigns</td><td>src/lib/agents.ts · MASTERMIND prompt</td></tr>
           <tr><td>Workhorse completes each step</td><td>src/lib/agents.ts · WORKHORSE prompt</td></tr>
-          <tr><td>Devil&apos;s Advocate checks and sends back</td><td>src/lib/rules.ts (10 coded checks) + agents.ts send-back loop</td></tr>
+          <tr><td>Devil&apos;s Advocate checks and sends back</td><td>src/lib/rules.ts (12 coded checks) + agents.ts send-back loop</td></tr>
           <tr><td>Schedule, budget split, checklist</td><td>Result tabs below the form</td></tr>
         </tbody>
       </table>

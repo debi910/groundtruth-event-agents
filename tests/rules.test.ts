@@ -184,3 +184,23 @@ describe("research-backed checks", () => {
     expect(rules(runRules(p, i, g(i)))).not.toContain("R11 exam-clash");
   });
 });
+
+describe("what-if date finder", () => {
+  const nearby = (p: Record<string, number>) => ({ ...heavyRain, nearby: Object.entries(p).map(([date, probability]) => ({ date, probability })) });
+  it("ranks drier, clash-free dates first for outdoor events", () => {
+    const i = baseInput({ venue: "outdoor", date: "2027-07-10" });
+    const alts = g(i, nearby({ "2027-07-10": 0.9, "2027-07-03": 0.2, "2027-07-17": 0.5, "2027-07-05": 0.4 })).alternatives;
+    expect(alts.map((a) => a.date)).toEqual(["2027-07-03", "2027-07-05", "2027-07-17"]);
+  });
+  it("penalises holiday and exam dates", () => {
+    const i = baseInput({ venue: "indoor", date: "2027-10-27" });
+    const alts = g(i, nearby({ "2027-10-29": 0, "2027-10-28": 0 })).alternatives;
+    expect(alts[0]!.date).toBe("2027-10-28");
+    expect(alts[1]).toMatchObject({ date: "2027-10-29", holiday: "Diwali (Deepavali)", risk: 0.3 });
+  });
+  it("never suggests past dates and returns none without rain data", () => {
+    const i = baseInput({ date: "2026-12-12" });
+    expect(g(i, nearby({ "2026-12-01": 0, "2026-12-15": 0 })).alternatives.map((a) => a.date)).toEqual(["2026-12-15"]);
+    expect(g(i, { status: "unavailable", reason: "x" }).alternatives).toEqual([]);
+  });
+});
