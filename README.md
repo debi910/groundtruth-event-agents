@@ -44,6 +44,7 @@ See [`results/benchmark.json`](results/benchmark.json), produced by [`scripts/ev
 - Real-world facts alone halve the mistakes. The Devil's Advocate loop removes almost all the rest.
 - 6 events have a budget per guest that no split can fix. Every method scores one unavoidable error there, and GroundTruth hands it to the user as "Needs you" instead of pretending.
 - **Not scored:** in 5 events (E19, E24, E27, E29, E30), the trio hit the free-tier quota or the 38-second time budget and fell back to the labelled rule-based plan. Those 5 are excluded for all three methods.
+- The benchmark ran at 12:10 IST with the first 10 checks. R7b (funded rain backup) and R11 (exam clash) were added afterwards and are not in these numbers.
 - The checks are our own rules. That's a limitation: they measure the mistakes we chose to check for, not overall plan quality.
 
 ## How the solution works
