@@ -20,3 +20,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 13:00 IST: Audit pass: rules split into one function per check, UI split into components, complexity ≤15 at 0 lint warnings, PostCSS override (npm audit 0), verified-results and edge-case tables.
 - 13:05 IST: UI redesign: hero with agent pipeline graphic and benchmark proof, one-click sample cards, readiness gauge, fact tiles, budget bar, schedule timeline, tabbed agent room, benchmark bars; complexity ≤15 kept.
 - 13:20 IST: Fix: rule-based backup now funds the rain tent from its largest line, so its budget still totals 100% (found on a live AI timeout). Test added (102 tests).
+- 13:45 IST: README: demo video link and app screenshots (docs/screens).

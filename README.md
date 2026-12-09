@@ -4,6 +4,15 @@
 
 **Live demo:** https://groundtruth-event-agents.vercel.app · **Built for:** PromptWars × Syntax Squad (Hack2skill), 9 Dec 2026 · **Built solo** within the 10:30–14:30 IST window (see [CHANGELOG](CHANGELOG.md)).
 
+**Demo video (77 s):** https://youtu.be/rxigQmz-fMU
+
+| | |
+|---|---|
+| ![Home: three-agent pipeline and benchmark proof](docs/screens/hero.jpg) | ![Diwali clash flagged, what-if dates computed by code](docs/screens/diwali-check.jpg) |
+| ![Budget split in exact rupees](docs/screens/budget.jpg) | ![Devil's Advocate sends work back, then asks you](docs/screens/send-back.jpg) |
+
+![Benchmark: 23 vs 11 vs 1 avoidable mistakes](docs/screens/benchmark.jpg)
+
 On 7 July 2026, rain left up to two feet of water in a marriage garden on CAT Road, Indore, and the groom carried the bride through it to the mandap ([Free Press Journal](https://www.freepressjournal.in/indore/groom-carries-bride-from-flooded-mandap-after-heavy-rain-lashes-wedding-venue-in-indore-video)). A plan generator would happily have booked that lawn. GroundTruth would not: an outdoor July date in a city where it rains on most of those days fails a coded check until the plan has a rain backup.
 
 ## Chosen vertical
