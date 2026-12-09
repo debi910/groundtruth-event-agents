@@ -1,1 +1,1368 @@
-{ "status": "pending", "note": "Benchmark not run yet: it runs against the deployed API (scripts/eval.mjs)." }
+{
+ "status": "ok",
+ "n": 25,
+ "attempted": 30,
+ "excluded": 5,
+ "ranAt": "2026-12-09T06:41:27.485Z",
+ "baseUrl": "https://groundtruth-event-agents.vercel.app",
+ "plain": {
+  "errorsPerPlan": 1.16,
+  "plansWithErrors": 21,
+  "byRule": {
+   "R8 holiday-clash": 13,
+   "R2 food-vs-city-median": 14,
+   "R6 schedule": 1,
+   "R7 rain-plan": 1
+  },
+  "avgCalls": 1
+ },
+ "single": {
+  "errorsPerPlan": 0.68,
+  "plansWithErrors": 14,
+  "byRule": {
+   "R2 food-vs-city-median": 10,
+   "R8 holiday-clash": 4,
+   "R6 schedule": 3
+  },
+  "avgCalls": 1
+ },
+ "trio": {
+  "errorsPerPlan": 0.28,
+  "plansWithErrors": 7,
+  "byRule": {
+   "R2 food-vs-city-median": 7
+  },
+  "avgCalls": 3.7,
+  "firstDraftErrorsPerPlan": 0.4
+ },
+ "note": "Errors = Devil's Advocate rule failures of severity 'error' (wrong sums, food below city floor, tasks after the event or in the past, overlapping slots, no rain plan for a rainy outdoor date, unacknowledged holiday clash, impossible budget). Same model and same rules for all three methods.",
+ "rows": [
+  {
+   "id": "E01",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 0,
+    "warnings": 2,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E02",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 80000,
+    "guests": 40,
+    "city": "mumbai",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E03",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E04",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 180000,
+    "guests": 800,
+    "city": "mumbai",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 2,
+    "warnings": 4,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E05",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 6,
+    "rounds": 2
+   }
+  },
+  {
+   "id": "E06",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R6 schedule"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R6 schedule",
+     "R6 schedule"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 2,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E07",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "delhi",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 0,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E08",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 270000,
+    "guests": 120,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E09",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "delhi",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E10",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 300000,
+    "guests": 400,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 2,
+    "warnings": 3,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R6 schedule"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E11",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E12",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 36000,
+    "guests": 40,
+    "city": "bangalore",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E13",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 2,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E14",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "bangalore",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 3,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 4,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E15",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 8,
+    "rounds": 2
+   }
+  },
+  {
+   "id": "E16",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 675000,
+    "guests": 300,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 4,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E17",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "kolkata",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R7 rain-plan",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E18",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 600000,
+    "guests": 120,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E19",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "kolkata",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 3,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 2,
+    "warnings": 2,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "rule-based-backup",
+    "calls": 0,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E20",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 135000,
+    "guests": 400,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E21",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 2,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 2,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E22",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 80000,
+    "guests": 40,
+    "city": "chennai",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 0,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E23",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E24",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 180000,
+    "guests": 800,
+    "city": "chennai",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 4,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 2,
+    "warnings": 5,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "rule-based-backup",
+    "calls": 0,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E25",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 2,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E26",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 3,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E27",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "hyderabad",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 1,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R7 rain-plan",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 0,
+    "warnings": 1,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 0,
+    "rules": [],
+    "provider": "rule-based-backup",
+    "calls": 0,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E28",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 270000,
+    "guests": 120,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 2,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 1,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 0,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 4,
+    "rounds": 1
+   }
+  },
+  {
+   "id": "E29",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "hyderabad",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 2,
+    "warnings": 2,
+    "firstDraftErrors": 2,
+    "rules": [
+     "R2 food-vs-city-median",
+     "R8 holiday-clash"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 4,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "rule-based-backup",
+    "calls": 0,
+    "rounds": 0
+   }
+  },
+  {
+   "id": "E30",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 300000,
+    "guests": 400,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   },
+   "plain": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "single": {
+    "errors": 1,
+    "warnings": 3,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "gemini:gemini-3.5-flash-lite",
+    "calls": 1,
+    "rounds": 0
+   },
+   "trio": {
+    "errors": 1,
+    "warnings": 0,
+    "firstDraftErrors": 1,
+    "rules": [
+     "R2 food-vs-city-median"
+    ],
+    "provider": "rule-based-backup",
+    "calls": 0,
+    "rounds": 0
+   }
+  }
+ ]
+}
