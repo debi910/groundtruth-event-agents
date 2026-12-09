@@ -1,6 +1,7 @@
 import { COST_SOURCE, getCity, medianPerPlate } from "./data/cities";
 import { findHolidayClashes, HOLIDAY_SOURCE, type HolidayResult } from "./data/holidays";
 import { daysBetween } from "./dates";
+import { examClashes, EXAM_SOURCE } from "./data/exams";
 import type { EventInput } from "./schema";
 import { RAIN_SOURCE, type RainRisk } from "./weather";
 
@@ -13,6 +14,7 @@ export interface Grounding {
   foodPerGuestCeiling: number; // whole budget / guests
   holidays: HolidayResult;
   rain: RainRisk;
+  exams: string[];
   sources: { label: string; url: string }[];
 }
 
@@ -27,10 +29,12 @@ export function buildGrounding(input: EventInput, today: string, rain: RainRisk)
     foodPerGuestCeiling: Math.floor(input.budget / input.guests),
     holidays: findHolidayClashes(input.date, 1),
     rain,
+    exams: examClashes(input.date),
     sources: [
       { label: COST_SOURCE.label, url: COST_SOURCE.url },
       { label: HOLIDAY_SOURCE.label, url: HOLIDAY_SOURCE.url },
       { label: RAIN_SOURCE.label, url: RAIN_SOURCE.url },
+      { label: EXAM_SOURCE.label, url: EXAM_SOURCE.url },
     ],
   };
 }
@@ -55,6 +59,7 @@ export function groundingFacts(g: Grounding, input: EventInput): string {
         (g.rain.forecastProbability !== undefined ? ` Live forecast: ${Math.round(g.rain.forecastProbability * 100)}%.` : ""),
     );
   else lines.push("Rain data: unavailable.");
+  lines.push(g.exams.length ? `Exam clash: date falls in ${g.exams.join(" and ")} (students and families busy).` : "No CBSE board exam clash.");
   lines.push(`Venue: ${input.venue}.`);
   return lines.join("\n");
 }

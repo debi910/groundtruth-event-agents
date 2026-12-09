@@ -6,6 +6,7 @@ import { formatINR } from "../lib/money";
 import { EVENT_LABELS, EVENT_TYPES, type EventInput } from "../lib/schema";
 import { runRules, scoreIssues, type Issue, type Plan } from "../lib/rules";
 import { SAMPLES } from "../lib/samples";
+import { RAIN_INCIDENTS } from "../lib/data/incidents";
 import { googleCalendarLink, googleMapsVenueLink, toICS } from "../lib/export";
 import type { Grounding } from "../lib/grounding";
 import type { PlanResult } from "../lib/agents";
@@ -175,10 +176,18 @@ export default function Planner() {
           <div className="facts" aria-label="Real-world facts used">
             <div><b>Rain on this date</b>
               {g.rain.status === "ok" ? <span>{Math.round(g.rain.probability * 100)}% of days ({g.rain.rainyDays}/{g.rain.sampleDays}, {g.rain.years}){g.rain.forecastProbability !== undefined && ` · forecast ${Math.round(g.rain.forecastProbability * 100)}%`}</span> : <span>Not available ({g.rain.reason})</span>}
-              <a href={g.sources[2]?.url} target="_blank" rel="noopener noreferrer">Open-Meteo</a></div>
+              <a href={g.sources[2]?.url} target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+              {planned.venue === "outdoor" && g.rain.status === "ok" && g.rain.probability >= 0.3 && (
+                <details><summary>Why it matters</summary>
+                  <ul>{RAIN_INCIDENTS.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noopener noreferrer">{r.label}</a></li>)}</ul>
+                </details>
+              )}</div>
             <div><b>Holidays ±1 day</b>
               <span>{!g.holidays.covered ? "Not covered (2027 list only)" : g.holidays.clashes.length ? g.holidays.clashes.map((c) => `${c.holiday.name} (${c.holiday.date})`).join(", ") : "None"}</span>
               <a href={g.sources[1]?.url} target="_blank" rel="noopener noreferrer">DoPT list</a></div>
+            <div><b>CBSE board exams</b>
+              <span>{g.exams.length ? g.exams.join(", ") : "No clash"}</span>
+              <a href={g.sources[3]?.url} target="_blank" rel="noopener noreferrer">2027 date sheet</a></div>
             <div><b>{g.cityName} median plate</b><span>{formatINR(g.medianPerPlate)} · your budget/guest {formatINR(g.foodPerGuestCeiling)}</span>
               <a href={g.sources[0]?.url} target="_blank" rel="noopener noreferrer">VenueLook</a></div>
             <div><b>Readiness</b><span className="big">{score.readiness}/100</span><span className="muted">{g.daysUntil} days to go</span></div>

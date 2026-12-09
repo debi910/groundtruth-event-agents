@@ -5,7 +5,7 @@ import type { Model } from "../src/lib/llm";
 import { MASTERMIND_SYSTEM, WORKHORSE_SYSTEM, CRITIC_SYSTEM } from "../src/lib/prompts";
 import { baseInput, g, heavyRain } from "./helpers";
 
-const mmGood = { summary: "Plan", budgetPercents: [{ category: "Venue", percent: 30 }, { category: "Catering", percent: 55 }, { category: "Decor", percent: 9 }, { category: "Contingency", percent: 6 }], assignments: [{ section: "checklist", instruction: "do it" }] };
+const mmGood = { summary: "Plan", budgetPercents: [{ category: "Venue", percent: 28 }, { category: "Catering", percent: 55 }, { category: "Decor", percent: 7 }, { category: "Contingency", percent: 10 }], assignments: [{ section: "checklist", instruction: "do it" }] };
 const schedule = [["16:00", "16:30"], ["16:30", "17:30"], ["17:30", "18:00"], ["18:00", "19:00"]].map(([start, end], i) => ({ start, end, activity: `s${i}` }));
 const checklist = ["Book venue", "Send invitations", "Order cake and food", "Decor", "Games", "Gifts", "RSVPs", "Setup"].map((task, i) => ({ task, due: `2027-01-${String(10 + i).padStart(2, "0")}`, category: "x" }));
 const whBad = { schedule, checklist: [...checklist, { task: "Thank-you notes", due: "2027-03-01", category: "x" }] };

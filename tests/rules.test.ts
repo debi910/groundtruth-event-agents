@@ -147,3 +147,40 @@ describe("Devil's Advocate rules", () => {
     expect(scoreIssues([{ rule: "x", section: "budget", severity: "error", route: "fixable", message: "" }, { rule: "y", section: "budget", severity: "warning", route: "fixable", message: "" }]).readiness).toBe(80);
   });
 });
+
+describe("research-backed checks", () => {
+  it("R7b: rainy outdoor plan with no backup money fails", () => {
+    const i = baseInput({ venue: "outdoor" });
+    const p = mk(i, { checklist: [...goodChecklist, { task: "Book rain backup tent", due: "2027-01-10", category: "venue" }] });
+    expect(rules(runRules(p, i, g(i, heavyRain)))).toContain("R7b rain-budget");
+  });
+  it("R7b: a tent line in the budget satisfies it", () => {
+    const i = baseInput({ venue: "outdoor" });
+    const p = mk(i, {
+      budgetPercents: [{ category: "Venue", percent: 25 }, { category: "Catering", percent: 55 }, { category: "Rain backup tent", percent: 8 }, { category: "Decor", percent: 6 }, { category: "Contingency", percent: 6 }],
+      checklist: [...goodChecklist, { task: "Book rain backup tent", due: "2027-01-10", category: "venue" }],
+    });
+    expect(rules(runRules(p, i, g(i, heavyRain)))).not.toContain("R7b rain-budget");
+  });
+  it("R7b: 10% contingency also satisfies it", () => {
+    const i = baseInput({ venue: "outdoor" });
+    const p = mk(i, { budgetPercents: [{ category: "Venue", percent: 30 }, { category: "Catering", percent: 60 }, { category: "Contingency", percent: 10 }] });
+    expect(rules(runRules(p, i, g(i, heavyRain)))).not.toContain("R7b rain-budget");
+  });
+  it("R11: flags a date inside the CBSE 2027 board exam window", () => {
+    const i = baseInput({ date: "2027-02-20", eventType: "college_fest" });
+    const issue = runRules(mk(i), i, g(i)).find((x) => x.rule === "R11 exam-clash");
+    expect(issue?.message).toMatch(/Class 10/);
+    expect(issue?.source).toContain("newsonair");
+  });
+  it("R11: Class 12 window runs to 9 April", () => {
+    const i = baseInput({ date: "2027-04-09" });
+    expect(g(i).exams).toEqual(["CBSE Class 12 board exams"]);
+    expect(g(baseInput({ date: "2027-04-10" })).exams).toEqual([]);
+  });
+  it("R11: satisfied by an exam-aware task", () => {
+    const i = baseInput({ date: "2027-02-20" });
+    const p = mk(i, { checklist: [...goodChecklist.map((c) => ({ ...c, due: "2027-01-15" })), { task: "Check guests' board exam dates", due: "2027-01-05", category: "guests" }] });
+    expect(rules(runRules(p, i, g(i)))).not.toContain("R11 exam-clash");
+  });
+});

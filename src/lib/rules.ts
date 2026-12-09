@@ -71,6 +71,9 @@ const REQUIRED_TASKS: Record<EventType, { label: string; re: RegExp }[]> = {
 const FOOD_RE = /cater|food|menu|bhog|prasad|f&b|meal|dinner|lunch/i;
 const CONTINGENCY_RE = /contingen|buffer|emergenc|reserve|misc/i;
 const RAIN_PLAN_RE = /rain|backup|indoor|tent|canopy|waterproof|shamiana|covered/i;
+const RAIN_BUDGET_RE = /rain|backup|tent|canopy|waterproof|shamiana|weather|hangar/i;
+const EXAM_TASK_RE = /exam|board/i;
+export const RAIN_CONTINGENCY_MIN = 10;
 
 export function budgetFromPercents(total: number, percents: Allocation[]): BudgetLine[] {
   return allocate(total, percents);
@@ -164,6 +167,31 @@ export function runRules(plan: Plan, input: EventInput, g: Grounding): Issue[] {
         message: `Outdoor event with a ${Math.round(p * 100)}% historical chance of rain in ${g.cityName} on this date, but no rain / indoor backup task.`,
       });
   }
+
+  // R7b — rain plan must be funded: a backup line, or contingency of at least 10%
+  if (input.venue === "outdoor" && g.rain.status === "ok" && Math.max(g.rain.probability, g.rain.forecastProbability ?? 0) >= RAIN_THRESHOLD) {
+    const funded = plan.budget.some((b) => RAIN_BUDGET_RE.test(b.category) && b.amount > 0) || cont >= RAIN_CONTINGENCY_MIN;
+    if (!funded)
+      add({
+        rule: "R7b rain-budget",
+        section: "budget",
+        severity: "error",
+        route: "fixable",
+        source: g.sources[2]?.url,
+        message: `Rain is likely but no money is set aside for it: add a tent / indoor backup line or raise contingency to ${RAIN_CONTINGENCY_MIN}%.`,
+      });
+  }
+
+  // R11 — CBSE board exam window (official 2027 date sheet)
+  if (g.exams.length && !plan.checklist.some((c) => EXAM_TASK_RE.test(c.task)))
+    add({
+      rule: "R11 exam-clash",
+      section: "checklist",
+      severity: "warning",
+      route: "fixable",
+      source: g.sources[3]?.url,
+      message: `The date falls during ${g.exams.join(" and ")}. Students and their families may not attend: check with guests or add an exam-aware task.`,
+    });
 
   // R8 — gazetted holiday clash must be acknowledged
   if (g.holidays.covered && g.holidays.clashes.length) {

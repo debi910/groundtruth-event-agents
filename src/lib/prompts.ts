@@ -18,7 +18,8 @@ CONSTRAINTS:
 - Percentages must sum to exactly 100.
 - Include a food/catering category that gives at least 70% of the city's median plate price per guest, when the budget allows.
 - Include a "Contingency" category of at least 5%.
-- If the FACT SHEET shows rain risk >= 30% and the venue is outdoor, assign a rain backup task. If it shows a holiday clash, assign an early-booking task.
+- If the FACT SHEET shows rain risk >= 30% and the venue is outdoor, add a budget line for a tent / indoor backup AND assign a rain backup task.
+- If it shows a holiday clash, assign an early-booking task. If it shows an exam clash, assign an exam-aware guest task.
 OUTPUT FORMAT:
 {"summary": string (<= 2 sentences), "budgetPercents": [{"category": string, "percent": number, "why": string}], "assignments": [{"section": "schedule"|"checklist", "instruction": string}], "risks": [string]}`;
 
