@@ -1,4 +1,5 @@
 import bench from "../../results/benchmark.json";
+import { BenchBars } from "./Visuals";
 
 interface Bench {
   status: string;
@@ -17,7 +18,17 @@ export default function JudgesPanel() {
   const b = bench as Bench;
   return (
     <section className="card judges" aria-labelledby="judges-h">
-      <h2 id="judges-h">For judges: claim → evidence</h2>
+      <h2 id="judges-h">Does it actually work? <small>Benchmark on 25 held-out events</small></h2>
+      {b.avoidableErrors && (
+        <BenchBars rows={[
+          { label: "Plain AI prompt", value: b.avoidableErrors.plain },
+          { label: "AI + our real-world facts", value: b.avoidableErrors.single },
+          { label: "GroundTruth (3 agents)", value: b.avoidableErrors.trio, ours: true },
+        ]} />
+      )}
+      <p className="muted">Avoidable mistakes caught by the same coded checks · same model (Gemini 3.5 Flash-Lite) · lower is better.</p>
+      <details>
+      <summary>Full numbers, method and requirement coverage</summary>
       <h3>Benchmark: plain AI vs our trio (same model, same coded checks)</h3>
       {b.status === "ok" && b.plain && b.single && b.trio ? (
         <table>
@@ -47,6 +58,7 @@ export default function JudgesPanel() {
           <tr><td>Schedule, budget split, checklist</td><td>Result tabs below the form</td></tr>
         </tbody>
       </table>
+      </details>
     </section>
   );
 }

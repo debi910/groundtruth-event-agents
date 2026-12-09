@@ -7,41 +7,55 @@ import type { Grounding } from "../lib/grounding";
 import { formatINR } from "../lib/money";
 import type { Plan } from "../lib/rules";
 import type { EventInput } from "../lib/schema";
+import type { ReactNode } from "react";
+import { BudgetBar, Icon } from "./Visuals";
 
 const pct = (p: number) => `${Math.round(p * 100)}%`;
 const ext = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-function RainCell({ g, planned }: { g: Grounding; planned: EventInput }) {
-  const risky = planned.venue === "outdoor" && g.rain.status === "ok" && g.rain.probability >= 0.3;
+function Tile({ icon, label, value, tone, href, src, children }: { icon: ReactNode; label: string; value: string; tone: "ok" | "warn" | "na"; href?: string; src: string; children?: ReactNode }) {
   return (
-    <div><b>Rain on this date</b>
-      {g.rain.status === "ok"
-        ? <span>{pct(g.rain.probability)} of days ({g.rain.rainyDays}/{g.rain.sampleDays}, {g.rain.years}){g.rain.forecastProbability !== undefined && ` · forecast ${pct(g.rain.forecastProbability)}`}</span>
-        : <span>Not available ({g.rain.reason})</span>}
-      <a href={g.sources[2]?.url} {...ext}>Open-Meteo</a>
-      {risky && (
-        <details><summary>Why it matters</summary>
-          <ul>{RAIN_INCIDENTS.map((r) => <li key={r.url}><a href={r.url} {...ext}>{r.label}</a></li>)}</ul>
-        </details>
-      )}
+    <div className={`tile ${tone}`}>
+      <span className="tile-icon">{icon}</span>
+      <div>
+        <small>{label}</small>
+        <b>{value}</b>
+        <a href={href} {...ext}>{src}</a>
+        {children}
+      </div>
     </div>
   );
 }
 
-function holidayText(g: Grounding): string {
-  if (!g.holidays.covered) return "Not covered (2027 list only)";
-  return g.holidays.clashes.length ? g.holidays.clashes.map((c) => `${c.holiday.name} (${c.holiday.date})`).join(", ") : "None";
+function rainValue(g: Grounding): [string, "ok" | "warn" | "na"] {
+  if (g.rain.status !== "ok") return ["Unavailable", "na"];
+  return [`${pct(g.rain.probability)} of days rainy`, g.rain.probability >= 0.3 ? "warn" : "ok"];
+}
+
+function holidayValue(g: Grounding): [string, "ok" | "warn" | "na"] {
+  if (!g.holidays.covered) return ["Not covered (2027 only)", "na"];
+  const c = g.holidays.clashes[0];
+  return c ? [c.holiday.name, "warn"] : ["No clash", "ok"];
 }
 
 /** Real-world facts the plan was checked against, each with its source. */
-export function FactsPanel({ g, planned, readiness }: { g: Grounding; planned: EventInput; readiness: number }) {
+export function FactsPanel({ g, planned }: { g: Grounding; planned: EventInput }) {
+  const [rain, rainTone] = rainValue(g);
+  const [hol, holTone] = holidayValue(g);
+  const foodTone = g.foodPerGuestCeiling < g.medianPerPlate * 0.7 ? "warn" : "ok";
+  const risky = planned.venue === "outdoor" && rainTone === "warn";
   return (
-    <div className="facts" aria-label="Real-world facts used">
-      <RainCell g={g} planned={planned} />
-      <div><b>Holidays ±1 day</b><span>{holidayText(g)}</span><a href={g.sources[1]?.url} {...ext}>DoPT list</a></div>
-      <div><b>CBSE board exams</b><span>{g.exams.length ? g.exams.join(", ") : "No clash"}</span><a href={g.sources[3]?.url} {...ext}>2027 date sheet</a></div>
-      <div><b>{g.cityName} median plate</b><span>{formatINR(g.medianPerPlate)} · your budget/guest {formatINR(g.foodPerGuestCeiling)}</span><a href={g.sources[0]?.url} {...ext}>VenueLook</a></div>
-      <div><b>Readiness</b><span className="big">{readiness}/100</span><span className="muted">{g.daysUntil} days to go</span></div>
+    <div className="tiles" aria-label="Real-world facts used">
+      <Tile icon={Icon.rain} label={`Rain · 10 yrs · ${planned.venue}`} value={rain} tone={rainTone} href={g.sources[2]?.url} src="Open-Meteo">
+        {risky && (
+          <details><summary>Why it matters</summary>
+            <ul>{RAIN_INCIDENTS.map((r) => <li key={r.url}><a href={r.url} {...ext}>{r.label}</a></li>)}</ul>
+          </details>
+        )}
+      </Tile>
+      <Tile icon={Icon.calendar} label="Gazetted holiday ±1 day" value={hol} tone={holTone} href={g.sources[1]?.url} src="DoPT list" />
+      <Tile icon={Icon.exam} label="CBSE board exams" value={g.exams.length ? (g.exams.length > 1 ? "Class 10 & 12" : "Class 12") : "No clash"} tone={g.exams.length ? "warn" : "ok"} href={g.sources[3]?.url} src="2027 date sheet" />
+      <Tile icon={Icon.plate} label={`${g.cityName} median plate`} value={`${formatINR(g.medianPerPlate)} · you ${formatINR(g.foodPerGuestCeiling)}/guest`} tone={foodTone} href={g.sources[0]?.url} src="VenueLook" />
     </div>
   );
 }
@@ -52,7 +66,7 @@ export function WhatIf({ g, planned, busy, onReplan }: { g: Grounding; planned: 
   const firstHoliday = g.holidays.covered ? g.holidays.clashes[0]?.holiday.name : undefined;
   return (
     <div className="whatif">
-      <h3>What if you moved the date? (±2 weeks, same real data, computed by code)</h3>
+      <h3>What if you moved the date? <small>±2 weeks · same real data · computed by code</small></h3>
       <table>
         <thead><tr><th scope="col">Date</th><th scope="col">Rain (10-yr)</th><th scope="col">Holiday</th><th scope="col">Board exams</th><th scope="col"><span className="sr">Action</span></th></tr></thead>
         <tbody>
@@ -69,12 +83,14 @@ export function WhatIf({ g, planned, busy, onReplan }: { g: Grounding; planned: 
   );
 }
 
-type Tab = "budget" | "schedule" | "checklist";
-interface TablesProps { plan: Plan; planned: EventInput; title: string; tab: Tab; setTab: (t: Tab) => void; editAmount: (i: number, v: number) => void }
+type Tab = "agents" | "budget" | "schedule" | "checklist";
+interface TablesProps { plan: Plan; planned: EventInput; title: string; tab: Tab; setTab: (t: Tab) => void; editAmount: (i: number, v: number) => void; agents: ReactNode }
+const TAB_LABEL: Record<Tab, string> = { agents: "Agent room", budget: "Budget", schedule: "Schedule", checklist: "Checklist" };
 
 function BudgetTable({ plan, planned, editAmount }: Pick<TablesProps, "plan" | "planned" | "editAmount">) {
   return (
     <div role="tabpanel" id="panel-budget" aria-labelledby="tab-budget">
+      <BudgetBar budget={plan.budget} />
       <p className="muted">Edit any amount: the Devil&apos;s Advocate re-checks instantly.</p>
       <table>
         <thead><tr><th scope="col">Category</th><th scope="col">%</th><th scope="col">Amount (₹)</th></tr></thead>
@@ -96,10 +112,9 @@ function BudgetTable({ plan, planned, editAmount }: Pick<TablesProps, "plan" | "
 function ScheduleTable({ plan }: { plan: Plan }) {
   return (
     <div role="tabpanel" id="panel-schedule" aria-labelledby="tab-schedule">
-      <table>
-        <thead><tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Activity</th></tr></thead>
-        <tbody>{plan.schedule.map((s, i) => <tr key={i}><td>{s.start}</td><td>{s.end}</td><td>{s.activity}</td></tr>)}</tbody>
-      </table>
+      <ol className="timeline">
+        {plan.schedule.map((s, i) => <li key={i}><time>{s.start}–{s.end}</time><span>{s.activity}</span></li>)}
+      </ol>
     </div>
   );
 }
@@ -121,14 +136,15 @@ function ChecklistTable({ plan, title }: { plan: Plan; title: string }) {
 }
 
 /** Budget / schedule / checklist tabs (ARIA tab pattern). */
-export function PlanTables({ plan, planned, title, tab, setTab, editAmount }: TablesProps) {
+export function PlanTables({ plan, planned, title, tab, setTab, editAmount, agents }: TablesProps) {
   return (
     <>
       <div role="tablist" aria-label="Plan sections" className="tabs">
-        {(["budget", "schedule", "checklist"] as const).map((t) => (
-          <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`} onClick={() => setTab(t)}>{t[0]!.toUpperCase() + t.slice(1)}</button>
+        {(["agents", "budget", "schedule", "checklist"] as const).map((t) => (
+          <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`} onClick={() => setTab(t)}>{TAB_LABEL[t]}</button>
         ))}
       </div>
+      {tab === "agents" && <div role="tabpanel" id="panel-agents" aria-labelledby="tab-agents">{agents}</div>}
       {tab === "budget" && <BudgetTable plan={plan} planned={planned} editAmount={editAmount} />}
       {tab === "schedule" && <ScheduleTable plan={plan} />}
       {tab === "checklist" && <ChecklistTable plan={plan} title={title} />}
