@@ -7,3 +7,4 @@ All work was created on 2026-12-09 (IST) during the PromptWars × Syntax Squad b
 - 11:45 IST: Real-data grounding: DoPT 2027 gazetted holidays, VenueLook Dec 2026 per-plate medians for 12 cities, Open-Meteo 10-year rain climatology.
 - 11:50 IST: Devil's Advocate rule engine (10 coded checks), Mastermind / Workhorse / Devil's Advocate loop with targeted send-back (max 2 rounds), single-prompt baseline, labelled rule-based backup.
 - 12:00 IST: Web UI (samples, agent room, live re-check of edits, Google Calendar / Maps links, .ics export), API with rate limit and security headers, Dockerfile for Cloud Run.
+- 12:05 IST: 82 Vitest tests (rules, agents loop with fake model, data, weather, guards, exports, service).
