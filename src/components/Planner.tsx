@@ -40,6 +40,8 @@ function IssueList({ issues, empty }: { issues: Issue[]; empty: string }) {
 export default function Planner() {
   const [input, setInput] = useState<EventInput>(DEFAULT);
   const [data, setData] = useState<ApiOut | null>(null);
+  // The inputs the current plan was made for; form edits after planning don't silently change the checks.
+  const [planned, setPlanned] = useState<EventInput>(DEFAULT);
   const [baseline, setBaseline] = useState<PlanResult | null>(null);
   const [edited, setEdited] = useState<Plan | null>(null);
   const [busy, setBusy] = useState<"" | "trio" | "single">("");
@@ -49,7 +51,7 @@ export default function Planner() {
 
   const plan = edited ?? data?.result.plan ?? null;
   // Live re-check of the user's edits: same deterministic rules, no AI call.
-  const liveIssues = useMemo(() => (plan && data ? runRules(plan, input, data.grounding) : []), [plan, data, input]);
+  const liveIssues = useMemo(() => (plan && data ? runRules(plan, planned, data.grounding) : []), [plan, data, planned]);
   const score = scoreIssues(liveIssues);
 
   async function call(mode: "trio" | "single", body: EventInput) {
@@ -66,6 +68,7 @@ export default function Planner() {
     setEdited(null);
     try {
       const out = await call("trio", body);
+      setPlanned(body);
       setData(out);
       setTimeout(() => resultsRef.current?.focus(), 50);
     } catch (e) {
@@ -79,7 +82,7 @@ export default function Planner() {
     setBusy("single");
     setError("");
     try {
-      const out = await call("single", input);
+      const out = await call("single", planned);
       setBaseline(out.result);
     } catch (e) {
       setError(`Baseline failed: ${e instanceof Error ? e.message : "error"}`);
@@ -91,7 +94,7 @@ export default function Planner() {
   function editAmount(idx: number, amount: number) {
     if (!plan) return;
     const budget = plan.budget.map((b, i) => (i === idx ? { ...b, amount: Math.max(0, Math.round(amount) || 0) } : b));
-    const total = input.budget;
+    const total = planned.budget;
     const budgetPercents = budget.map((b) => ({ category: b.category, percent: (b.amount / total) * 100 }));
     setEdited({ ...plan, budget: budget.map((b, i) => ({ ...b, percent: Math.round((budgetPercents[i]!.percent) * 10) / 10 })), budgetPercents });
   }
@@ -108,7 +111,7 @@ export default function Planner() {
   const set = <K extends keyof EventInput>(k: K, v: EventInput[K]) => setInput((p) => ({ ...p, [k]: v }));
   const g = data?.grounding;
   const r = data?.result;
-  const title = `${EVENT_LABELS[input.eventType]} in ${CITIES.find((c) => c.id === input.city)?.name}`;
+  const title = `${EVENT_LABELS[planned.eventType]} in ${CITIES.find((c) => c.id === planned.city)?.name}`;
 
   return (
     <>
@@ -164,7 +167,8 @@ export default function Planner() {
 
       {g && r && plan && (
         <section className="card" aria-labelledby="res-h">
-          <h2 id="res-h" tabIndex={-1} ref={resultsRef}>{title} · {input.date}</h2>
+          <h2 id="res-h" tabIndex={-1} ref={resultsRef}>{title} · {planned.date}</h2>
+          {JSON.stringify(planned) !== JSON.stringify(input) && <p className="warnbox" role="status">You changed the form. Click &quot;Plan with 3 agents&quot; to re-plan; checks below still use the inputs this plan was made for.</p>}
           {r.provider === "rule-based-backup" && <p className="warnbox" role="alert">AI was unavailable, so this is a labelled rule-based backup plan. It is still checked by the Devil&apos;s Advocate.</p>}
           <p>{r.summary}</p>
 
@@ -227,7 +231,7 @@ export default function Planner() {
                       <td><input aria-label={`Amount for ${b.category}`} type="number" min={0} value={b.amount} onChange={(e) => editAmount(i, Number(e.target.value))} /></td>
                     </tr>
                   ))}
-                  <tr><th scope="row">Total</th><td /><td><b>{formatINR(plan.budget.reduce((s, b) => s + b.amount, 0))}</b> of {formatINR(input.budget)}</td></tr>
+                  <tr><th scope="row">Total</th><td /><td><b>{formatINR(plan.budget.reduce((s, b) => s + b.amount, 0))}</b> of {formatINR(planned.budget)}</td></tr>
                 </tbody>
               </table>
             </div>
@@ -256,8 +260,8 @@ export default function Planner() {
 
           <div className="actions">
             <button type="button" onClick={() => download("event-plan.ics", toICS(plan, title), "text/calendar")}>Download checklist (.ics)</button>
-            <button type="button" onClick={() => download("event-plan.json", JSON.stringify({ input, grounding: g, plan, issues: liveIssues }, null, 2), "application/json")}>Download JSON</button>
-            <a className="btn" href={googleMapsVenueLink(g.cityName, input.venue, EVENT_LABELS[input.eventType])} target="_blank" rel="noopener noreferrer">Find venues on Google Maps</a>
+            <button type="button" onClick={() => download("event-plan.json", JSON.stringify({ input: planned, grounding: g, plan, issues: liveIssues }, null, 2), "application/json")}>Download JSON</button>
+            <a className="btn" href={googleMapsVenueLink(g.cityName, planned.venue, EVENT_LABELS[planned.eventType])} target="_blank" rel="noopener noreferrer">Find venues on Google Maps</a>
             <button type="button" onClick={compare} disabled={!!busy}>{busy === "single" ? "Running baseline…" : "Compare with a single prompt"}</button>
           </div>
           {baseline && (
