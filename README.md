@@ -2,7 +2,7 @@
 
 > Three AI agents plan your event. A Devil's Advocate checks the plan against the real world (10 years of rain records, India's official 2027 holiday list and city plate prices) and sends mistakes back before you book anything.
 
-**Live demo:** _added at deploy_ · **Built for:** PromptWars × Syntax Squad (Hack2skill), 9 Dec 2026 · **Built solo** within the 10:30–14:30 IST window (see [CHANGELOG](CHANGELOG.md)).
+**Live demo:** https://groundtruth-event-agents.vercel.app · **Built for:** PromptWars × Syntax Squad (Hack2skill), 9 Dec 2026 · **Built solo** within the 10:30–14:30 IST window (see [CHANGELOG](CHANGELOG.md)).
 
 On 7 July 2026, rain left up to two feet of water in a marriage garden on CAT Road, Indore, and the groom carried the bride through it to the mandap ([Free Press Journal](https://www.freepressjournal.in/indore/groom-carries-bride-from-flooded-mandap-after-heavy-rain-lashes-wedding-venue-in-indore-video)). A plan generator would happily have booked that lawn. GroundTruth would not: an outdoor July date in a city where it rains on most of those days fails a coded check until the plan has a rain backup.
 
@@ -69,7 +69,7 @@ Browser: agent room · first draft vs now · live re-check of edits · Google Ca
 ## Data sources and licences
 | Data | Source | Licence / terms | Coverage | Real or proxy |
 |---|---|---|---|---|
-| Rain history | Open-Meteo Historical API (ERA5) | CC BY 4.0 | 10 years, daily, by coordinates | **Real** observations (reanalysis) |
+| Rain history | Open-Meteo Historical API (ERA5) | CC BY 4.0 | 10 years, daily, by coordinates | **Real** reanalysis; known to over-count light-rain days vs rain gauges, so treat the % as an upper bound |
 | Live forecast | Open-Meteo Forecast API | CC BY 4.0 | ≤14 days ahead | **Real** |
 | Holidays | DoPT O.M. 12/2/2023-JCA (16 Jul 2026), via staffnews.in | Government order (public) | 2027 only; other years shown as "not covered" | **Real** |
 | Per-plate prices | VenueLook Venue Price Index, Dec 2026 | Public web page, cited, figures only | 12 cities, veg median; non-veg derived from national ratio | **Real** listing *starting* prices; a **proxy** for final bills |
