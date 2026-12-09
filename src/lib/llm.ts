@@ -6,7 +6,14 @@ export type Model = (system: string, user: string) => Promise<{ text: string; pr
 export class ModelUnavailableError extends Error {}
 
 /** Gemini (Google AI Studio) via the official @google/genai SDK. Server-side only. */
-export function geminiModel(apiKey: string, model = process.env.GEMINI_MODEL || "gemini-2.5-flash"): Model {
+/**
+ * Default models per https://ai.google.dev/gemini-api/docs/deprecations (checked 2026-12-09):
+ * 2.5 models are limited to past users, so new keys use the Gemini 3.x family.
+ * Flash-Lite first (fast, highest free quota), then Flash.
+ */
+export const DEFAULT_GEMINI_MODELS = ["gemini-3.5-flash-lite", "gemini-3.8-flash"];
+
+export function geminiModel(apiKey: string, model = DEFAULT_GEMINI_MODELS[0]!): Model {
   const ai = new GoogleGenAI({ apiKey });
   return async (system, user) => {
     const res = await ai.models.generateContent({
@@ -62,7 +69,10 @@ export function withFallback(models: Model[]): Model {
 
 export function modelFromEnv(env: Record<string, string | undefined> = process.env): Model | null {
   const models: Model[] = [];
-  if (env.GEMINI_API_KEY) models.push(geminiModel(env.GEMINI_API_KEY));
+  if (env.GEMINI_API_KEY) {
+    const ids = env.GEMINI_MODEL ? [env.GEMINI_MODEL, ...DEFAULT_GEMINI_MODELS.filter((m) => m !== env.GEMINI_MODEL)] : DEFAULT_GEMINI_MODELS;
+    for (const id of ids) models.push(geminiModel(env.GEMINI_API_KEY, id));
+  }
   if (env.GROQ_API_KEY) models.push(groqModel(env.GROQ_API_KEY));
   return models.length ? withFallback(models) : null;
 }

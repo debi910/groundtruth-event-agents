@@ -29,7 +29,7 @@ export default function JudgesPanel() {
       ) : (
         <p>{b.note ?? "Benchmark not run yet."}</p>
       )}
-      {b.ranAt && <p className="muted">Run {b.ranAt} on {b.n} held-out events. Script: scripts/eval.ts · raw output: results/benchmark.json</p>}
+      {b.ranAt && <p className="muted">Run {b.ranAt} on {b.n} held-out events. Script: scripts/eval.mjs · raw output: results/benchmark.json</p>}
       <table>
         <caption className="sr">Requirement coverage</caption>
         <thead><tr><th scope="col">Brief requirement</th><th scope="col">Where</th></tr></thead>

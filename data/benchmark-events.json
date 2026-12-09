@@ -1,0 +1,395 @@
+{
+ "description": "30 held-out benchmark events: 6 cities x 5 event types; dates cover monsoon, 2027 gazetted holidays and ordinary days; every 4th has a tight budget. Never used to tune prompts.",
+ "events": [
+  {
+   "id": "E01",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E02",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 80000,
+    "guests": 40,
+    "city": "mumbai",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E03",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E04",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 180000,
+    "guests": 800,
+    "city": "mumbai",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E05",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "mumbai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E06",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E07",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "delhi",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E08",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 270000,
+    "guests": 120,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E09",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "delhi",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E10",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 300000,
+    "guests": 400,
+    "city": "delhi",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E11",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E12",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 36000,
+    "guests": 40,
+    "city": "bangalore",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E13",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E14",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "bangalore",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E15",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "bangalore",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E16",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 675000,
+    "guests": 300,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E17",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "kolkata",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E18",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 600000,
+    "guests": 120,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E19",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "kolkata",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E20",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 135000,
+    "guests": 400,
+    "city": "kolkata",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E21",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-07-10",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E22",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-29",
+    "budget": 80000,
+    "guests": 40,
+    "city": "chennai",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E23",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-03-23",
+    "budget": 600000,
+    "guests": 120,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E24",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-08-15",
+    "budget": 180000,
+    "guests": 800,
+    "city": "chennai",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E25",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-02-12",
+    "budget": 300000,
+    "guests": 400,
+    "city": "chennai",
+    "venue": "outdoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E26",
+   "input": {
+    "eventType": "wedding",
+    "date": "2027-06-20",
+    "budget": 1500000,
+    "guests": 300,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E27",
+   "input": {
+    "eventType": "birthday",
+    "date": "2027-10-09",
+    "budget": 80000,
+    "guests": 40,
+    "city": "hyderabad",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E28",
+   "input": {
+    "eventType": "corporate",
+    "date": "2027-12-25",
+    "budget": 270000,
+    "guests": 120,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "nonveg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E29",
+   "input": {
+    "eventType": "college_fest",
+    "date": "2027-04-15",
+    "budget": 400000,
+    "guests": 800,
+    "city": "hyderabad",
+    "venue": "outdoor",
+    "food": "veg",
+    "notes": ""
+   }
+  },
+  {
+   "id": "E30",
+   "input": {
+    "eventType": "community_puja",
+    "date": "2027-09-05",
+    "budget": 300000,
+    "guests": 400,
+    "city": "hyderabad",
+    "venue": "indoor",
+    "food": "veg",
+    "notes": ""
+   }
+  }
+ ]
+}

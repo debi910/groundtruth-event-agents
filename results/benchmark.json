@@ -1,1 +1,1 @@
-{ "status": "pending", "note": "Benchmark not run yet: it runs against the deployed API (scripts/eval.ts)." }
+{ "status": "pending", "note": "Benchmark not run yet: it runs against the deployed API (scripts/eval.mjs)." }
